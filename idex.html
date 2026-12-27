@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>я люблю тебя</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{width:100%;height:100%}</style></head><body><canvas></canvas><script>
+if(window.Telegram){Telegram.WebApp.ready();Telegram.WebApp.expand()}
+const c=document.querySelector('canvas'),g=c.getContext('2d'),W='длятебя';
+const pts=[];
+[[5,.45,1.25],[6,.7,.85],[7,.95,.45],[8,1.1,.15]].forEach(([k,len,tilt],l)=>{
+ for(let i=0;i<k;i++)for(let a=0;a<22;a++)for(let b=-7;b<=7;b++){
+  const u=a/21,v=b/7;pts.push({phi:2*Math.PI*i/k+l*.5,len,tilt,u,v,ch:W[(a+b+70)%W.length]})}});
+function draw(ms){
+ const t=ms/1000,w=c.width=innerWidth*devicePixelRatio,h=c.height=innerHeight*devicePixelRatio;
+ const s=Math.min(w,h)*.42,p=Math.min(1,t/5),bloom=p*p*(3-2*p),yaw=t*.45,out=[];
+ for(const q of pts){
+  const r=q.u*q.len,side=q.v*q.len*.55*Math.pow(Math.sin(Math.PI*Math.min(q.u*.85+.05,1)),.75);
+  const el=1.5+(q.tilt-1.5)*bloom+q.u*q.u*.5,f=q.phi+yaw;
+  const x=Math.cos(f)*r*Math.cos(el)-Math.sin(f)*side, z=Math.sin(f)*r*Math.cos(el)+Math.cos(f)*side;
+  const y=r*Math.sin(el)+q.v*q.v*.12*q.u;
+  const Y=y*.55+z*.83, D=z*.55-y*.83;
+  out.push([x,Y-.2,D,q]);
+ }
+ out.sort((a,b)=>b[2]-a[2]);
+ g.fillStyle='#000';g.fillRect(0,0,w,h);
+ g.font=`bold ${s*.055}px monospace`;g.textAlign='center';
+ for(const [x,y,d,q] of out){
+  const edge=q.u>.82||Math.abs(q.v)>.85, L=Math.max(18,Math.min(75,30+q.u*30-d*18));
+  g.fillStyle=edge?`hsl(330,100%,${L+20}%)`:`hsl(328,90%,${L}%)`;
+  g.fillText(q.ch,w/2+x*s,h/2-y*s);
+ }
+ g.fillStyle='#ffd84a';for(let i=0;i<14;i++)g.fillText('•',w/2+Math.cos(i*2.4+yaw)*s*.006*i,h/2+s*.1-Math.sin(i*2.4+yaw)*s*.004*i);
+ g.fillStyle='#fff';g.font=`italic ${s*.12}px serif`;g.fillText('я люблю тебя очень ❤️',w/2,h/2+s*1.2);
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script><div id="ui" style="position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+<button data-g="rose">🌹<br>Роза</button><button data-g="bouquet">💐<br>Букет</button><button data-g="heart">❤️<br>Сердце</button><button data-g="stars">✨<br>Звёзды</button></div>
+<style>#ui button{padding:10px 0;border:1px solid #ff6b9d;border-radius:14px;background:#2a0016;color:#fff;font-size:16px}</style>
+<script>
+document.getElementById('ui').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const link='https://t.me/Lovebotickvbot?start=gift_'+b.dataset.g, tg=window.Telegram&&Telegram.WebApp;
+ if(tg&&tg.initData){tg.openTelegramLink(link);tg.close()}else window.open(link,'_blank');
+};
+</script></body></html>
