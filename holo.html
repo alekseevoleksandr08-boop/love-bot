@@ -1,0 +1,61 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Голограммы</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#05000a;color:#fff;font-family:system-ui,sans-serif}
+canvas{position:fixed;inset:0;touch-action:none}
+#ask,#menu{position:fixed;left:16px;right:16px;text-align:center}
+#ask{top:30%}#menu{bottom:calc(10px + env(safe-area-inset-bottom,0px));display:none}
+input,button{font-size:16px;border-radius:12px;border:1px solid #ff6b9d;background:#2a0016;color:#fff;padding:10px}
+input{width:80%;margin-bottom:12px;text-align:center}#menu button{margin:3px}
+</style></head><body><canvas id="c"></canvas>
+<div id="ask"><p>Впишите, пожалуйста, своё имя</p><input id="nm" maxlength="14"><br><button id="go">Дальше</button></div>
+<div id="menu"></div>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),R=Math.random,TAU=7;
+let W,H,name='',scene=0,t=0,sparks=[],dots=[],tap=0,px=0,found=0;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;if(name)makeDots()}
+function txt(s,x,y,f,col){g.font=`bold ${f}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y,W-20)}
+function makeDots(){
+ const o=document.createElement('canvas'),q=o.getContext('2d');o.width=W;o.height=H;
+ q.font=`bold ${Math.min(90,W*1.5/name.length)}px system-ui`;q.textAlign='center';q.fillText(name,W/2,H*.4,W-20);
+ const d=q.getImageData(0,0,W,H).data;dots=[];
+ for(let y=0;y<H;y+=5)for(let x=0;x<W;x+=5)if(d[(y*W+x)*4+3]>128)dots.push({x:R()*W,y:R()*H,tx:x,ty:y,a:R()*TAU});
+}
+const stars=[...Array(90)].map(()=>[R(),R(),R()]);
+const scenes={
+'Имя'(){const heart=Math.floor(t/4)%2;
+ dots.forEach((p,i)=>{const a=i/dots.length*6.283,s=W/42;
+  const x=heart?W/2+16*Math.sin(a)**3*s+Math.cos(p.a)*6:p.tx,y=heart?H*.4-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*s+Math.sin(p.a)*6:p.ty;
+  p.x+=(x-p.x)*.06;p.y+=(y-p.y)*.06;g.fillStyle=i%5?'#ff6b9d':'#ffd84a';g.fillRect(p.x,p.y,3,3)})},
+'Бабочки'(){tap=Math.max(0,tap-.01);
+ for(let i=0;i<7;i++){const r=W*(.18+tap*.6),x=W/2+Math.sin(t*.5+i*2)*r,y=H*.42+Math.cos(t*.7+i*3)*r,f=Math.abs(Math.sin(t*6+i));
+  for(let a=0;a<6.28;a+=.35){const m=(Math.exp(Math.sin(a))-2*Math.cos(4*a))*13;
+   txt(name[Math.floor(a*3)%name.length],x+Math.cos(a)*m*f,y-Math.sin(a)*m,11,`hsl(${i*50},100%,70%)`)}}},
+'Галактика'(){for(let i=0;i<120;i++){const r=i/120*W*.48,a=i%3*2.094+i*.07+t*.4+px/80;
+  txt(i%4?'люблю':name,W/2+Math.cos(a)*r,H*.42+Math.sin(a)*r*.65,8+i/20,`hsl(${280+i},100%,70%)`)}},
+'Салют'(){if(R()<.02)boom(R()*W,R()*H*.6);txt(name+', жми на экран',W/2,H*.75,20,'#fff')},
+'Ёлка'(){for(let i=0;i<150;i++){const k=i/150,a=i*2.4+t,r=k*W*.33;
+  txt(i%9?name[i%name.length]:'●',W/2+Math.cos(a)*r,H*.18+k*H*.45+Math.sin(a)*r*.15,14,i%9?'#3ddc84':`hsl(${i*40+t*90},100%,65%)`)}
+ txt('★',W/2,H*.16,34,'#ffd84a');txt(name+', с Новым годом!',W/2,H*.7,22,'#fff');
+ stars.forEach(s=>txt('❄',s[0]*W+Math.sin(t+s[2]*9)*10,(s[1]*H+t*(20+s[2]*40))%H,6+s[2]*10,'#cfefff'))},
+'Луна'(){txt('🌙',W/2,H*.14,70,'#fff');
+ const w=['ты мой свет','скучаю','ты лучшее','обнимаю','люблю тебя'];
+ w.forEach((s,i)=>{const x=W*(i%2?.72:.28),y=H*(.28+i*.1);i<found?txt(name+', '+s,W/2,y,19,'#ffd84a'):txt('⭐',x,y,26+Math.sin(t*3+i)*4,'#fff')});
+ txt('нажимай на звёзды',W/2,H*.8,14,'#999')},
+'Письмо'(){const w=Math.min(300,W*.8),x=W/2-w/2,y=H*.3;g.strokeStyle='#ff6b9d';g.lineWidth=3;g.strokeRect(x,y,w,w*.75);
+ if(!found){g.beginPath();g.moveTo(x,y);g.lineTo(W/2,y+w*.4);g.lineTo(x+w,y);g.stroke();txt('нажми, чтобы открыть',W/2,y+w*.6,16,'#fff');t=0;return}
+ ['Привет, '+name+'!','Это письмо для тебя.','Ты очень дорог мне.','Улыбнись ❤️'].reduce((n,s,i)=>{txt(s.slice(0,Math.max(0,t*14-n)),W/2,y+35+i*40,19,'#fff');return n+s.length},0)}
+};
+function boom(x,y){const h=R()*360;for(let i=0;i<40;i++){const a=i/40*6.283,v=2+R()*2;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}}
+const list=Object.keys(scenes);
+function loop(){t+=1/60;g.clearRect(0,0,W,H);
+ if(name){stars.forEach(s=>{g.fillStyle=`rgba(255,255,255,${s[2]*.4})`;g.fillRect(s[0]*W,s[1]*H,2,2)});scenes[list[scene]]();
+  sparks=sparks.filter(p=>(p.l-=.012)>0);sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy+=.03;g.globalAlpha=p.l;txt('♥',p.x,p.y,12,`hsl(${p.h},100%,65%)`);g.globalAlpha=1})}
+ requestAnimationFrame(loop)}
+c.onpointerdown=e=>{const s=list[scene];tap=1;if(s=='Салют')boom(e.clientX,e.clientY);if(s=='Луна')found++;if(s=='Письмо'&&!found){found=1;t=0}};
+c.onpointermove=e=>px=e.clientX;
+list.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{scene=i;t=found=0;sparks=[]};document.getElementById('menu').append(b)});
+document.getElementById('go').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v)return;name=v;t=0;document.getElementById('ask').remove();document.getElementById('menu').style.display='block';makeDots()};
+onresize=size;size();loop();
+</script></body></html>
