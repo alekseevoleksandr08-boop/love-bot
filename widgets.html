@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Виджеты для тебя</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;color:#171420;
+background:radial-gradient(circle at 80% 20%,#f6d3bd,transparent 50%),radial-gradient(circle at 15% 40%,#cbc6e8,transparent 55%),#e8e4df}
+#t{position:fixed;top:11%;left:9%;right:9%;font-size:24px;font-weight:800}
+#w{overflow:hidden;position:fixed;left:50%;top:50%;width:min(76vw,330px);aspect-ratio:1;border-radius:34px;box-shadow:0 20px 50px #3b2a5a44;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;box-sizing:border-box;text-align:center;font-size:19px;font-weight:700;transform:translate(-50%,-50%);transition:opacity .35s,transform .35s}
+#w.off{opacity:0;transform:translate(-50%,-38%) scale(.92)}
+.m{align-self:flex-end;background:#0a84ff;color:#fff;border-radius:20px;padding:10px 16px}
+.l{background:#f1eff5;border-radius:16px;padding:13px 16px;text-align:left}
+.big{font-size:74px;line-height:1.1}
+.beat{animation:b 1s infinite}@keyframes b{20%{transform:scale(1.18)}}
+.spin{width:130px;height:130px;margin:auto;border-radius:50%;background:repeating-radial-gradient(#111 0 3px,#282828 4px 6px);border:14px solid #ff6b9d;box-sizing:border-box;animation:s 4s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+button{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);border:0;border-radius:30px;padding:16px 34px;background:#171420;color:#fff;font:700 18px system-ui}
+
+body::before{content:'';position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 30% 40%,#ffc4d8aa,transparent 30%),radial-gradient(circle at 70% 65%,#b9c8ffaa,transparent 32%);animation:bg 7s ease-in-out infinite alternate}
+@keyframes bg{to{transform:translate(12%,-10%) rotate(40deg)}}
+#is{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:150px;height:36px;border-radius:20px;background:#000;display:flex;align-items:center;justify-content:flex-end;gap:3px;padding-right:16px;box-sizing:border-box}
+#is i{width:3px;height:6px;border-radius:3px;background:#ff9a8b;animation:eq .5s ease-in-out infinite alternate}@keyframes eq{to{height:20px}}
+#t span{display:inline-block;margin-right:7px;opacity:0;animation:word .5s forwards}@keyframes word{from{opacity:0;filter:blur(10px);transform:translateY(14px)}to{opacity:1}}
+#w>*{animation:in .6s cubic-bezier(.2,1.5,.4,1) both}
+#w>:nth-child(2){animation-delay:.6s}#w>:nth-child(3){animation-delay:1.2s}#w>:nth-child(4){animation-delay:1.8s}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.6)}}
+#w>.beat{animation:b 1s infinite}#w>.spin{animation:s 3s linear infinite}
+.dots b{display:inline-block;animation:dot .9s infinite}.dots b:nth-child(2){animation-delay:.15s}.dots b:nth-child(3){animation-delay:.3s}@keyframes dot{40%{transform:translateY(-7px)}}
+.venn{display:flex;justify-content:center;color:#fff}.venn p{width:110px;height:110px;line-height:110px;border-radius:50%;background:#ffffff44;margin:0 -14px;animation:l 2s ease-in-out infinite alternate}.venn p+p{animation-name:r}
+@keyframes l{from{transform:translateX(-35px)}}@keyframes r{from{transform:translateX(35px)}}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:13px}.days b{border-radius:50%;animation:day .3s forwards}@keyframes day{to{background:#ff5c8a;color:#fff}}
+.wave{display:flex;gap:3px;height:34px;align-items:center;justify-content:center}.wave i{width:4px;height:6px;background:#ff9ec0;border-radius:3px;animation:eq .4s ease-in-out infinite alternate}
+.snow{position:absolute;top:-20px;animation:fall 3s linear infinite!important;color:#fff}@keyframes fall{to{transform:translateY(360px) rotate(1turn)}}
+svg{width:100%}path{fill:none;stroke:#ff6b9d;stroke-width:5;stroke-linecap:round;stroke-dasharray:600;animation:draw 2s linear infinite}@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:-600}}
+.sw{float:right;width:46px;height:26px;border-radius:20px;background:#ccc;position:relative;animation:on .4s 1s forwards}.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;animation:knob .4s 1s forwards}
+@keyframes on{to{background:#34c759}}@keyframes knob{to{left:23px}}
+</style></head><body><div id="is"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i></div><div id="t">у меня есть<br>кое-что для тебя</div><div id="w"><div class="big beat">💌</div></div><button id="b">Открыть</button>
+<audio id="a" loop></audio>
+<script>
+const $=id=>document.getElementById(id);
+const R=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const wave=`<div class="wave">${R(22,i=>`<i style="animation-delay:${i*7%10/20}s"></i>`)}</div>`;
+const line=d=>`<svg viewBox="0 0 260 100"><path d="${d}"/></svg>`;
+const sw=t=>`<div class="l" style="background:#fff">${t}<span class="sw"></span></div>`;
+const S=[
+['напиши мне что-нибудь','','<div class="m">ты как?</div><div class="m">я соскучился</div><div class="l dots" style="align-self:flex-start"><b>●</b> <b>●</b> <b>●</b></div>'],
+['я считаю дни до встречи','#fff',`<div style="color:#e8622c">Скоро увидимся</div><div class="days">${R(28,i=>`<b style="animation-delay:${.5+i*.07}s">${i+1}</b>`)}</div>`],
+['всё время думаю о тебе','linear-gradient(135deg,#8a4fe0,#ff8a7a)','<div class="venn"><p>ты</p><p>я</p></div><div class="big beat">🤍</div>'],
+['напоминание на сегодня','#f8f4e8','<div class="l">✅ обнять тебя</div><div class="l">✅ сказать «спасибо»</div><div class="l">⭕ перестать скучать</div>'],
+['эта песня для тебя','#241a35',`<div class="spin"></div><div style="color:#fff">только для тебя</div>${wave}`],
+['на улице холодно, а с тобой тепло','linear-gradient(#6f9fe8,#eef4ff)',`<div class="big" style="color:#fff">−12°</div><div>обними меня</div>${R(14,i=>`<span class="snow" style="left:${i*37%100}%;animation-delay:-${i*.43}s">❄</span>`)}`],
+['сердце выбрало','#1c0f1c',`<div class="big beat">❤️</div>${line('M0 50H60L72 20 88 85 100 50H160L172 20 188 85 200 50H260')}<div style="color:#fff">всё ещё ты</div>`],
+['настройки сохранены','#f1eff5',sw('помнить')+sw('скучать')+sw('любить')],
+['и так всегда','linear-gradient(135deg,#4b22b8,#e0609f)',`${line('M130 50C90 0 30 0 30 50S90 100 130 50 230 0 230 50 170 100 130 50')}<div style="color:#fff">навсегда</div>`]];
+let i=0;
+function show(){$('w').className='off';setTimeout(()=>{const [t,bg,h]=S[i++%S.length];$('t').innerHTML=t.split(' ').map((x,k)=>`<span style="animation-delay:${k*.18}s">${x}</span>`).join('');$('w').style.background=bg||'#fff';$('w').innerHTML=h;$('w').className=''},350)}
+// музыка: любой mp3/m4a/mp4 из репозитория, кроме песни для story.html
+fetch('https://api.github.com/repos/alekseevoleksandr08-boop/love-bot/contents').then(r=>r.json()).then(l=>{
+ const all=l.filter(x=>/\.(mp3|m4a|mp4)$/i.test(x.name));
+ const f=all.find(x=>!x.name.startsWith('4d34ec'))||all[0];
+ if(f)$('a').src=encodeURIComponent(f.name);
+});
+$('b').onclick=()=>{$('a').play().catch(()=>{});$('b').remove();show();setInterval(show,3600)};
+</script></body></html>
