@@ -1,412 +1,128 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Виджеты для тебя</title>
-
+<meta name="theme-color" content="#080808">
+<title>Для тебя — Music Widget</title>
 <style>
-html,body{
-margin:0;height:100%;overflow:hidden;
-font-family:system-ui,sans-serif;color:#171420;
-background:
-radial-gradient(circle at 80% 20%,#f6d3bd,transparent 50%),
-radial-gradient(circle at 15% 40%,#cbc6e8,transparent 55%),#e8e4df
-}
-
-#t{
-position:fixed;top:11%;left:9%;right:9%;
-font-size:24px;font-weight:800
-}
-
-#w{
-overflow:hidden;position:fixed;
-left:50%;top:50%;
-width:min(76vw,330px);
-aspect-ratio:1;border-radius:34px;
-box-shadow:0 20px 50px #3b2a5a44;
-background:#fff;
-display:flex;flex-direction:column;
-justify-content:center;gap:12px;
-padding:24px;box-sizing:border-box;
-text-align:center;font-size:19px;font-weight:700;
-transform:translate(-50%,-50%);
-transition:opacity .35s,transform .35s
-}
-
-#w.off{
-opacity:0;
-transform:translate(-50%,-38%) scale(.92)
-}
-
-.m{
-align-self:flex-end;background:#0a84ff;color:#fff;
-border-radius:20px;padding:10px 16px
-}
-
-.l{
-background:#f1eff5;border-radius:16px;
-padding:13px 16px;text-align:left
-}
-
-.big{font-size:74px;line-height:1.1}
-.beat{animation:b 1s infinite}
-
-@keyframes b{
-20%{transform:scale(1.18)}
-}
-
-.spin{
-width:130px;height:130px;margin:auto;
-border-radius:50%;
-background:repeating-radial-gradient(#111 0 3px,#282828 4px 6px);
-border:14px solid #ff6b9d;
-box-sizing:border-box;
-animation:s 4s linear infinite
-}
-
-@keyframes s{to{transform:rotate(1turn)}}
-
-button{
-position:fixed;left:50%;bottom:9%;
-transform:translateX(-50%);
-border:0;border-radius:30px;
-padding:16px 34px;
-background:#171420;color:#fff;
-font:700 18px system-ui
-}
-
-body::before{
-content:'';position:fixed;inset:-30%;z-index:-1;
-background:
-radial-gradient(circle at 30% 40%,#ffc4d8aa,transparent 30%),
-radial-gradient(circle at 70% 65%,#b9c8ffaa,transparent 32%);
-animation:bg 7s ease-in-out infinite alternate
-}
-
-@keyframes bg{
-to{transform:translate(12%,-10%) rotate(40deg)}
-}
-
-#is{
-position:fixed;top:14px;left:50%;
-transform:translateX(-50%);
-width:150px;height:36px;border-radius:20px;
-background:#000;display:flex;
-align-items:center;justify-content:flex-end;
-gap:3px;padding-right:16px;box-sizing:border-box
-}
-
-#is i{
-width:3px;height:6px;border-radius:3px;
-background:#ff9a8b;
-animation:eq .5s ease-in-out infinite alternate
-}
-
-@keyframes eq{to{height:20px}}
-
-#t span{
-display:inline-block;margin-right:7px;
-opacity:0;animation:word .5s forwards
-}
-
-@keyframes word{
-from{opacity:0;filter:blur(10px);transform:translateY(14px)}
-to{opacity:1}
-}
-
-#w>*{
-animation:in .6s cubic-bezier(.2,1.5,.4,1) both
-}
-
-#w>:nth-child(2){animation-delay:.6s}
-#w>:nth-child(3){animation-delay:1.2s}
-#w>:nth-child(4){animation-delay:1.8s}
-
-@keyframes in{
-from{opacity:0;transform:translateY(30px) scale(.6)}
-}
-
-#w>.beat{animation:b 1s infinite}
-#w>.spin{animation:s 3s linear infinite}
-
-.dots b{
-display:inline-block;animation:dot .9s infinite
-}
-
-.dots b:nth-child(2){animation-delay:.15s}
-.dots b:nth-child(3){animation-delay:.3s}
-
-@keyframes dot{40%{transform:translateY(-7px)}}
-
-.venn{
-display:flex;justify-content:center;color:#fff
-}
-
-.venn p{
-width:110px;height:110px;line-height:110px;
-border-radius:50%;background:#ffffff44;
-margin:0 -14px;
-animation:l 2s ease-in-out infinite alternate
-}
-
-.venn p+p{animation-name:r}
-
-@keyframes l{from{transform:translateX(-35px)}}
-@keyframes r{from{transform:translateX(35px)}}
-
-.days{
-display:grid;grid-template-columns:repeat(7,1fr);
-gap:6px;font-size:13px
-}
-
-.days b{
-border-radius:50%;animation:day .3s forwards
-}
-
-@keyframes day{
-to{background:#ff5c8a;color:#fff}
-}
-
-.wave{
-display:flex;gap:3px;height:34px;
-align-items:center;justify-content:center
-}
-
-.wave i{
-width:4px;height:6px;background:#ff9ec0;
-border-radius:3px;
-animation:eq .4s ease-in-out infinite alternate
-}
-
-.snow{
-position:absolute;top:-20px;
-animation:fall 3s linear infinite!important;
-color:#fff
-}
-
-@keyframes fall{
-to{transform:translateY(360px) rotate(1turn)}
-}
-
-svg{width:100%}
-
-path{
-fill:none;stroke:#ff6b9d;stroke-width:5;
-stroke-linecap:round;stroke-dasharray:600;
-animation:draw 2s linear infinite
-}
-
-@keyframes draw{
-from{stroke-dashoffset:600}
-to{stroke-dashoffset:-600}
-}
-
-.sw{
-float:right;width:46px;height:26px;
-border-radius:20px;background:#ccc;
-position:relative;animation:on .4s 1s forwards
-}
-
-.sw::after{
-content:'';position:absolute;top:3px;left:3px;
-width:20px;height:20px;border-radius:50%;
-background:#fff;animation:knob .4s 1s forwards
-}
-
-@keyframes on{to{background:#34c759}}
-@keyframes knob{to{left:23px}}
+:root{color-scheme:dark;--bg:#080808;--panel:#151515;--muted:#858585;--line:#292929;--white:#f5f5f5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,sans-serif}
+body{min-height:100svh;display:flex;justify-content:center;overflow-x:hidden;padding:28px 16px 36px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 5%,#292929 0,transparent 52%);opacity:.7}
+.app{position:relative;width:min(100%,430px);display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;color:#aaa;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.pill{border:1px solid #333;border-radius:99px;padding:7px 11px;color:#bbb;letter-spacing:.08em}
+h1{font-size:clamp(27px,7vw,36px);letter-spacing:-.06em;line-height:1.05;margin:4px 0 0;font-weight:750}
+.sub{margin-top:-10px;color:var(--muted);font-size:13px}
+.player{background:linear-gradient(155deg,#1b1b1b,#101010 62%);border:1px solid #292929;border-radius:28px;padding:20px;box-shadow:0 24px 80px #0009}
+.cover{width:100%;aspect-ratio:1;max-height:340px;border-radius:20px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#777 0 2%,#242424 3% 8%,#0b0b0b 9% 100%);display:grid;place-items:center}
+.cover:before{content:"";position:absolute;width:76%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff20;background:repeating-radial-gradient(circle,#111 0 2px,#222 3px 4px,#101010 5px 7px);box-shadow:0 10px 40px #000}
+.cover:after{content:"";position:absolute;width:18%;aspect-ratio:1;border-radius:50%;background:#bdbdbd;box-shadow:0 0 0 8px #161616}
+.cover.playing:before{animation:spin 7s linear infinite}
+.cover-mark{z-index:1;font-size:10px;letter-spacing:.35em;color:#ddd;transform:translateY(92px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 2px 16px}
+.track-name{font-size:20px;font-weight:700;letter-spacing:-.035em}
+.track-artist{font-size:12px;color:var(--muted);margin-top:4px}
+.track-dot{width:9px;height:9px;border-radius:50%;background:#eee;box-shadow:0 0 14px #fff8;flex:none}
+.wave{height:38px;display:flex;align-items:center;justify-content:center;gap:4px;margin:2px 0 12px}
+.wave i{display:block;width:3px;height:6px;border-radius:4px;background:#ddd;opacity:.7;transform-origin:center;animation:eq .8s ease-in-out infinite alternate;animation-play-state:paused}
+.playing~.wave i{animation-play-state:running}
+.wave i:nth-child(3n){animation-duration:.55s}.wave i:nth-child(4n){animation-duration:1s}.wave i:nth-child(2n){animation-delay:-.4s}
+@keyframes eq{to{height:30px;opacity:1}}
+.seek{width:100%;height:3px;appearance:none;background:#3b3b3b;border-radius:8px;outline:none;display:block}
+.seek::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#f5f5f5}
+.seek::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#f5f5f5}
+.times{display:flex;justify-content:space-between;color:#777;font-size:10px;font-variant-numeric:tabular-nums;margin-top:9px}
+.controls{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:15px}
+.ctrl{border:0;background:none;color:#eee;font-size:22px;padding:8px;cursor:pointer}
+.ctrl.main{width:58px;height:58px;border-radius:50%;background:#f3f3f3;color:#090909;font-size:22px;display:grid;place-items:center}
+.ctrl:active{transform:scale(.94)}
+.section{border:1px solid #262626;border-radius:22px;background:#111;padding:18px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.section-title{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#aaa}
+.live{font-size:10px;color:#777;display:flex;align-items:center;gap:6px}
+.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#eee;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.lyrics{min-height:108px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding:12px 4px}
+.lyrics p{margin:0;color:#666;font-size:14px;transition:.25s}
+.lyrics p.active{color:#fff;font-size:18px;font-weight:700}
+.lyrics .hint{font-size:12px;color:#777;line-height:1.6}
+.bottom{display:flex;justify-content:space-between;align-items:center;color:#555;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:0 4px}
+button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(min-width:600px){body{align-items:center}.app{gap:20px}.player{padding:24px}.cover{max-height:360px}}
 </style>
 </head>
-
 <body>
+<main class="app">
+  <div class="top"><span>PERSONAL AUDIO</span><span class="pill">NO. 001</span></div>
+  <h1>Для тебя.</h1>
+  <div class="sub">Одна песня. Одно настроение.</div>
 
-<div id="is">
-<i></i>
-<i style="animation-delay:.2s"></i>
-<i style="animation-delay:.4s"></i>
-<i style="animation-delay:.1s"></i>
-<i style="animation-delay:.3s"></i>
-</div>
+  <section class="player" aria-label="Музыкальный плеер">
+    <div class="cover" id="cover"><span class="cover-mark">PLAY YOUR FEELING</span></div>
+    <div class="track">
+      <div><div class="track-name" id="trackName">Для тебя</div><div class="track-artist">Личная подборка</div></div>
+      <span class="track-dot"></span>
+    </div>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция воспроизведения">
+    <div class="times"><span id="current">0:00</span><span id="duration">0:00</span></div>
+    <div class="controls">
+      <button class="ctrl" id="restart" aria-label="С начала">↺</button>
+      <button class="ctrl main" id="toggle" aria-label="Воспроизвести">▶</button>
+      <button class="ctrl" id="mute" aria-label="Звук">♪</button>
+    </div>
+  </section>
 
-<div id="t">у меня есть<br>кое-что для тебя</div>
-
-<div id="w">
-<div class="big beat">💌</div>
-</div>
-
-<button id="b">Открыть</button>
-
-<audio id="a" loop preload="auto"></audio>
-
+  <section class="section">
+    <div class="section-head"><span class="section-title">Текст / настроение</span><span class="live">NOW PLAYING</span></div>
+    <div class="lyrics" id="lyrics">
+      <p class="active">Пусть эта мелодия скажет за меня.</p>
+      <p>Нажми ▶, чтобы начать.</p>
+      <p class="hint">Здесь можно разместить свой текст песни — строки будут подсвечиваться во время воспроизведения.</p>
+    </div>
+  </section>
+  <div class="bottom"><span>MADE FOR YOU</span><span>♡ &nbsp; ALWAYS</span></div>
+  <audio id="audio" preload="metadata" playsinline></audio>
+</main>
 <script>
 const $=id=>document.getElementById(id);
+const audio=$('audio');
+const bars=Array.from({length:36},(_,i)=>'<i style="animation-delay:'+(-i*.047)+'s"></i>').join('');
+$('wave').innerHTML=bars;
 
-const R=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+// Use the music file already stored in this repository.
+audio.src='https://raw.githubusercontent.com/alekseevoleksandr08-boop/love-bot/main/lv_0_20261228024716.mp4';
+audio.load();
 
-const wave=`<div class="wave">${R(22,i=>`<i style="animation-delay:${i*7%10/20}s"></i>`)}</div>`;
-
-const line=d=>`<svg viewBox="0 0 260 100"><path d="${d}"/></svg>`;
-
-const sw=t=>`<div class="l" style="background:#fff">${t}<span class="sw"></span></div>`;
-
-const S=[
-
-['напиши мне что-нибудь','',
-'<div class="m">ты как?</div><div class="m">я соскучился</div><div class="l dots" style="align-self:flex-start"><b>●</b> <b>●</b> <b>●</b></div>'],
-
-['я считаю дни до встречи','#fff',
-`<div style="color:#e8622c">Скоро увидимся</div><div class="days">${R(28,i=>`<b style="animation-delay:${.5+i*.07}s">${i+1}</b>`)}</div>`],
-
-['всё время думаю о тебе','linear-gradient(135deg,#8a4fe0,#ff8a7a)',
-'<div class="venn"><p>ты</p><p>я</p></div><div class="big beat">🤍</div>'],
-
-['напоминание на сегодня','#f8f4e8',
-'<div class="l">✅ обнять тебя</div><div class="l">✅ сказать «спасибо»</div><div class="l">⭕ перестать скучать</div>'],
-
-['эта песня для тебя','#241a35',
-`<div class="spin"></div><div style="color:#fff">только для тебя</div>${wave}`],
-
-['на улице холодно, а с тобой тепло','linear-gradient(#6f9fe8,#eef4ff)',
-`<div class="big" style="color:#fff">−12°</div><div>обними меня</div>${R(14,i=>`<span class="snow" style="left:${i*37%100}%;animation-delay:-${i*.43}s">❄</span>`)}`],
-
-['сердце выбрало','#1c0f1c',
-`<div class="big beat">❤️</div>${line('M0 50H60L72 20 88 85 100 50H160L172 20 188 85 200 50H260')}<div style="color:#fff">всё ещё ты</div>`],
-
-['настройки сохранены','#f1eff5',
-sw('помнить')+sw('скучать')+sw('любить')],
-
-['и так всегда','linear-gradient(135deg,#4b22b8,#e0609f)',
-`${line('M130 50C90 0 30 0 30 50S90 100 130 50 230 0 230 50 170 100 130 50')}<div style="color:#fff">навсегда</div>`]
-
-];
-
-let i=0;
-
-function show(){
-$('w').className='off';
-
-setTimeout(()=>{
-const [t,bg,h]=S[i++%S.length];
-
-$('t').innerHTML=t.split(' ').map((x,k)=>
-`<span style="animation-delay:${k*.18}s">${x}</span>`
-).join('');
-
-$('w').style.background=bg||'#fff';
-$('w').innerHTML=h;
-$('w').className='';
-
-},350);
+const fmt=s=>{if(!Number.isFinite(s))return '0:00';const m=Math.floor(s/60),v=Math.floor(s%60);return m+':'+String(v).padStart(2,'0')};
+function update(){
+ const d=audio.duration||0,t=audio.currentTime||0;
+ $('current').textContent=fmt(t);$('duration').textContent=fmt(d);
+ if(!$('seek').matches(':active'))$('seek').value=d?Math.round(t/d*1000):0;
 }
-
-
-// ==================================
-// СИНХРОНИЗАЦИЯ С МУЗЫКОЙ
-// ==================================
-
-const BPM=152;
-const BEATS_PER_SLIDE=8;
-
-const SLIDE_TIME=(60000/BPM)*BEATS_PER_SLIDE;
-
-let slideTimer=null;
-
-
-// Ищем музыку в GitHub
-async function loadMusic(){
-
-try{
-
-const response=await fetch(
-'https://api.github.com/repos/alekseevoleksandr08-boop/love-bot/contents'
-);
-
-if(!response.ok) throw new Error('GitHub API error');
-
-const files=await response.json();
-
-const all=files.filter(x=>
-/\.(mp3|m4a|mp4)$/i.test(x.name)
-);
-
-const file=
-all.find(x=>!x.name.startsWith('4d34ec'))||all[0];
-
-if(file){
-
-$('a').src=file.download_url;
-
-console.log('Музыка загружена:',file.name);
-
-}else{
-
-console.log('Музыкальный файл не найден');
-
+function setPlaying(on){
+ $('toggle').textContent=on?'Ⅱ':'▶';
+ $('toggle').setAttribute('aria-label',on?'Пауза':'Воспроизвести');
+ $('cover').classList.toggle('playing',on);
+ $('wave').classList.toggle('playing',on);
 }
-
-}catch(e){
-
-console.log('Ошибка загрузки музыки:',e);
-
-}
-
-}
-
-
-// Запуск
-async function start(){
-
-const audio=$('a');
-
-try{
-
-if(!audio.src){
-
-await loadMusic();
-
-}
-
-if(!audio.src){
-
-console.log('Музыка не найдена');
-
-}else{
-
-audio.currentTime=0;
-await audio.play();
-
-}
-
-}catch(e){
-
-console.log('Не удалось запустить музыку:',e);
-
-}
-
-// Первый виджет
-show();
-
-// Переключение каждые 8 ударов
-if(slideTimer) clearInterval(slideTimer);
-
-slideTimer=setInterval(show,SLIDE_TIME);
-
-// Убираем кнопку
-$('b').remove();
-
-}
-
-
-// Подготовка музыки
-loadMusic();
-
-
-// Нажатие кнопки
-$('b').onclick=start;
-
+$('toggle').addEventListener('click',async()=>{
+ if(audio.paused){try{await audio.play();setPlaying(true)}catch(e){$('lyrics').innerHTML='<p class="active">Не удалось запустить аудио.</p><p class="hint">Проверь подключение к интернету и попробуй ещё раз.</p>'}}
+ else{audio.pause();setPlaying(false)}
+});
+$('restart').addEventListener('click',()=>{audio.currentTime=0;if(audio.paused){audio.play().then(()=>setPlaying(true)).catch(()=>{})}});
+$('mute').addEventListener('click',()=>{audio.muted=!audio.muted;$('mute').textContent=audio.muted?'♩̸':'♪'});
+$('seek').addEventListener('input',e=>{if(audio.duration)audio.currentTime=Number(e.target.value)/1000*audio.duration});
+audio.addEventListener('loadedmetadata',update);
+audio.addEventListener('timeupdate',update);
+audio.addEventListener('play',()=>setPlaying(true));
+audio.addEventListener('pause',()=>setPlaying(false));
+audio.addEventListener('ended',()=>setPlaying(false));
+audio.addEventListener('error',()=>{$('lyrics').innerHTML='<p class="active">Музыка пока недоступна.</p><p class="hint">Проверь, что аудиофайл доступен в репозитории.</p>'});
 </script>
-
 </body>
 </html>
